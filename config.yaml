@@ -1,0 +1,108 @@
+# Recurring Reddit Posts Configuration
+#
+# Each entry under "posts" defines one recurring post job.
+#
+# schedule: a cron-style string with 5 fields -> "minute hour day month day_of_week"
+#   day_of_week: 0 = Sunday, 1 = Monday, 2 = Tuesday, ... 6 = Saturday
+#   Examples:
+#     "0 9 * * 1"            -> every Monday at 9:00 AM
+#     "0 9 * * *"            -> every day at 9:00 AM
+#     "0 10 * * 1,2,3,4,5,6" -> every day EXCEPT Sunday at 10:00 AM
+#     "0 */6 * * *"          -> every 6 hours
+#     "0 9 1 * *"            -> the 1st of every month at 9:00 AM
+#
+# post_type: "text" (self post) or "link"
+#
+# text posts use "body". Link posts use "url" instead of "body".
+#
+# You can add {date} or {week} placeholders in the title or body; they'll be
+# filled in automatically at post time (see reddit_poster.py).
+#
+# Times below are interpreted in the timezone set under "settings" (currently
+# America/Los_Angeles, i.e. PST/PDT).
+
+posts:
+  - id: tf3506_recruiting_post
+    enabled: true
+    subreddit: findaunit
+    title: "[A3][Recruiting][S.O.G. PF][NA+EU][PST/EST/BST] Task Force 3-506 | THE STAND ALONE BATTALION"
+    post_type: text
+    body: |
+      Task Force 3-506 is a Vietnam War realism and historical reenactment unit dedicated to recreating the combat operations of the 3rd Battalion, 506th Parachute Infantry Regiment - the legendary Currahee. Our goal is to accurately simulate the experience of American infantrymen in Vietnam from 1967-1971 through immersive missions, historically accurate equipment, and operations based on real events. This is not just a unit, it is an ongoing historical preservation project bringing attention to the often forgotten Stand Alone Battalion of the Currahee. We research original footage, unit documents, veteran interviews, and sources such as Screaming Eagle newspapers to build authentic Vietnam War missions.
+
+      ---
+
+      WHAT WE OFFER
+      - Immersive Vietnam War operations using S.O.G Prairie Fire
+      - Historically accurate missions based on real operations
+      - Active NA/EU player base
+      - Structured infantry gameplay
+      - Opportunities for leadership positions
+      - A friendly but serious milsim environment
+
+      ---
+
+      OPERATION TIME
+      Sunday 11:00 AM PST
+      2:00 PM EST
+      7:00 PM BST
+
+      ---
+
+      WHAT WE ARE LOOKING FOR
+      - Infantrymen (Needed! Leadership prefs. available!)
+      - Medics (EXTRA NEEDED!)
+      - Future NCOs / Leaders
+      - Anyone interested in Vietnam War history
+
+      New players are welcome!
+
+      ---
+
+      REQUIREMENTS
+      - Age 17+ (exceptions possible)
+      - Legal copy of Arma 3 + S.O.G Prairie Fire
+      - Working microphone
+      - TeamSpeak 3 (TFAR)
+
+      ---
+
+      Join the unit: https://discord.gg/tf3506
+
+      Interested? Inquire inside!
+    schedule: "0 10 * * 1,2,3,4,5,6"   # every day except Sunday at 10:00 AM PST
+    flair_text: null                   # set if r/findaunit requires/uses a specific flair
+    nsfw: false
+    spoiler: false
+
+# --- Example jobs (disabled) kept for reference on other schedule/post styles ---
+  - id: weekly_discussion_example
+    enabled: false
+    subreddit: test
+    title: "Weekly Discussion Thread - {date}"
+    post_type: text
+    body: |
+      Welcome to this week's discussion thread!
+
+      Share what you've been working on, ask questions, or just say hi.
+    schedule: "0 9 * * 1"     # every Monday at 9:00 AM
+    flair_text: null
+    nsfw: false
+    spoiler: false
+
+  - id: link_share_example
+    enabled: false
+    subreddit: test
+    title: "Daily Resource - {date}"
+    post_type: link
+    url: "https://example.com/daily-resource"
+    schedule: "0 8 * * *"     # every day at 8:00 AM
+    flair_text: null
+    nsfw: false
+    spoiler: false
+
+# Global settings
+settings:
+  timezone: "America/Los_Angeles"   # PST/PDT - matches the 10am PST schedule above
+  min_seconds_between_posts: 600    # safety spacing between any two posts (10 min)
+  dry_run: false                    # if true, logs what WOULD be posted instead of posting
